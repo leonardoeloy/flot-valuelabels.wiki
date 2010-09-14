@@ -1,1 +1,13 @@
-Welcome to the flot-valuelabels wiki!
+h1. Introduction
+
+This is a fork of Value Labels, a "Flot":http://code.google.com/p/flot/ plugin originally developed by "Petr Blahos":http://sites.google.com/site/petrsstuff/projects/flotvallab.
+
+The main purpose here is to be able to show the y-axis value inside the canvas, providing a better understanding of the graph. Petr's version did this by appending DIVs to the canvas, which works perfectly. But when printing the page, these DIVs lose their absolute position, and that's when we hear clients screaming!
+
+Since the chart prints nicely and "Flot":http://code.google.com uses HTMLCanvasElement, I thought that giving the canvas' fillText function a try I could print these charts the way I needed. It worked.
+
+Also, I had a requirement in which I needed to show only the last value of the series inside the chart. Check it out in the Usage section below.
+
+h2. Examples
+
+Here's how Value Labels orginally works:
