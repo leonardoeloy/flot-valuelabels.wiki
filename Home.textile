@@ -27,7 +27,6 @@ Notice you can switch back to HTML any time you want.
 h1. Usage
 
 Value Labels is quite simple to be used. Just place the plugin in your JavaScript public directory and load it after Flot.
-If using 
 
 h3. Options
 
