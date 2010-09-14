@@ -12,39 +12,36 @@ h1. Gallery
 
 Value Labels with HTML Output (@showAsHtml: true@): 
 
-!imageurl!:http://leonardoeloy.com/flot-valuelabels/flot_with_html.png
+!http://leonardoeloy.com/flot-valuelabels/flot_with_html.png!
 
-When you try to print using normal HTML Output, the labels are unaligned:
+When you try to print using normal HTML Output, the labels aren't aligned:
 
-!imageurl!:http://leonardoeloy.com/flot-valuelabels/flot_print_preview_problem.png
+!http://leonardoeloy.com/flot-valuelabels/flot_print_preview_problem.png!
 
 And finally, Value Labels with HTMLCanvasElement.fillText (default):
 
-!imageurl!:http://leonardoeloy.com/flot-valuelabels/flot_with_canvas.png
+!http://leonardoeloy.com/flot-valuelabels/flot_with_canvas.png!
 
 Notice you can switch back to HTML any time you want.
 
 h1. Usage
 
 Value Labels is quite simple to be used. Just place the plugin in your JavaScript public directory and load it after Flot.
+If using 
 
-h2. Options
+h3. Options
 
-# show: @true@ to show the labels and @false@ to disable
-# showAsHtml: @true@ to show labels using DIVs and @false@ to use HTMLCanvasElement.fillText (default)
-# showLastValue: @true@ only shows the last value in the series (for the y-axis); @false@ shows all the values
+* show: @true@ to show the labels and @false@ to disable
+* showAsHtml: @true@ to show labels using DIVs and @false@ to use HTMLCanvasElement.fillText (default). You must load plot.css if using this.
+* showLastValue: @true@ only shows the last value in the series (for the y-axis); @false@ shows all the values
 
-h2. Examples
+h3. Examples
 
-@
-var data_a = { label: "Series A, data: [ [1, 10], [2, 20], [3, 30] ] };
-var data_b = { label: "Series B, data: [ [1, 30], [2, 20], [3, 10] ] };
-
+pre. var data_a = { label: "Series A", data: [ [1, 10], [2, 20], [3, 30] ] };
+var data_b = { label: "Series B", data: [ [1, 30], [2, 20], [3, 10] ] };
 var options = [
   valueLabels: {
    show: true
   }
 ];
-
 var plot = $.plot($('#placeholder'), [data_a, data_b], options);
-@
