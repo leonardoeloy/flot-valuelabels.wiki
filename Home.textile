@@ -8,6 +8,43 @@ Since the chart prints nicely and "Flot":http://code.google.com uses HTMLCanvasE
 
 Also, I had a requirement in which I needed to show only the last value of the series inside the chart. Check it out in the Usage section below.
 
+h1. Gallery
+
+Value Labels with HTML Output (@showAsHtml: true@): 
+
+!imageurl!:http://leonardoeloy.com/flot-valuelabels/flot_with_html.png
+
+When you try to print using normal HTML Output, the labels are unaligned:
+
+!imageurl!:http://leonardoeloy.com/flot-valuelabels/flot_print_preview_problem.png
+
+And finally, Value Labels with HTMLCanvasElement.fillText (default):
+
+!imageurl!:http://leonardoeloy.com/flot-valuelabels/flot_with_canvas.png
+
+Notice you can switch back to HTML any time you want.
+
+h1. Usage
+
+Value Labels is quite simple to be used. Just place the plugin in your JavaScript public directory and load it after Flot.
+
+h2. Options
+
+# show: @true@ to show the labels and @false@ to disable
+# showAsHtml: @true@ to show labels using DIVs and @false@ to use HTMLCanvasElement.fillText (default)
+# showLastValue: @true@ only shows the last value in the series (for the y-axis); @false@ shows all the values
+
 h2. Examples
 
-Here's how Value Labels orginally works:
+@
+var data_a = { label: "Series A, data: [ [1, 10], [2, 20], [3, 30] ] };
+var data_b = { label: "Series B, data: [ [1, 30], [2, 20], [3, 10] ] };
+
+var options = [
+  valueLabels: {
+   show: true
+  }
+];
+
+var plot = $.plot($('#placeholder'), [data_a, data_b], options);
+@
